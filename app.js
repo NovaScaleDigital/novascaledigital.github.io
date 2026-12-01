@@ -1,0 +1,110 @@
+document.documentElement.classList.add("js");
+
+const languageButton = document.querySelector("#language");
+const menuButton = document.querySelector("#menu");
+const navigation = document.querySelector("#navigation");
+const form = document.querySelector("#quote-form");
+const status = document.querySelector("#form-status");
+const description = document.querySelector('meta[name="description"]');
+const englishTitle = document.title;
+const englishDescription = description.content;
+const translations = Array.from(document.querySelectorAll("[data-es]"), (element) => ({
+  element, en: element.textContent, es: element.dataset.es
+}));
+const accessibleLabels = Array.from(document.querySelectorAll("[data-es-label]"), (element) => ({
+  element, en: element.getAttribute("aria-label"), es: element.dataset.esLabel
+}));
+
+const copy = {
+  en: {
+    subject: "NovaScale Digital quote request",
+    fields: ["Name", "Email", "Business name", "Requested service", "Budget", "Message"],
+    draft: "If your email app opened, review the draft and send it from there.",
+    example: "Preview mode. The draft uses an example address. Replace it with the business email before sending.",
+    missing: "The contact address has not been configured."
+  },
+  es: {
+    subject: "Solicitud de cotización para NovaScale Digital",
+    fields: ["Nombre", "Correo electrónico", "Nombre del negocio", "Servicio solicitado", "Presupuesto", "Mensaje"],
+    draft: "Si se abrió tu aplicación de correo, revisa el borrador y envíalo desde allí.",
+    example: "Modo de vista previa. El borrador usa una dirección de ejemplo. Sustitúyela por el correo del negocio antes de enviarlo.",
+    missing: "El correo de contacto aún no está configurado."
+  }
+};
+
+let language = "en";
+let statusKey = "";
+
+function changeLanguage() {
+  language = language === "en" ? "es" : "en";
+  document.documentElement.lang = language;
+  for (const { element, ...labels } of translations) element.textContent = labels[language];
+  for (const { element, ...labels } of accessibleLabels) element.setAttribute("aria-label", labels[language]);
+  document.title = language === "es" ? "NovaScale Digital | Web, diseño y video" : englishTitle;
+  description.content = language === "es"
+    ? "NovaScale Digital es una agencia colombiana de diseño web, diseño gráfico y edición de video para pequeñas empresas de Estados Unidos."
+    : englishDescription;
+  languageButton.textContent = language === "en" ? "ES" : "EN";
+  languageButton.lang = language === "en" ? "es" : "en";
+  languageButton.setAttribute("aria-label", language === "en" ? "Español" : "English");
+  if (statusKey) status.textContent = copy[language][statusKey];
+}
+
+function setMenu(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  navigation.classList.toggle("open", open);
+}
+
+languageButton.addEventListener("click", changeLanguage);
+menuButton.addEventListener("click", () => setMenu(!navigation.classList.contains("open")));
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navigation.classList.contains("open")) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+for (const link of document.querySelectorAll("[data-service]")) {
+  link.addEventListener("click", () => {
+    form.elements.service.value = link.dataset.service;
+  });
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const email = window.NOVASCALE_CONFIG?.contactEmail?.trim();
+  const messages = copy[language];
+  if (!email || !/^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email)) {
+    statusKey = "missing";
+    status.textContent = messages[statusKey];
+    return;
+  }
+
+  const fieldNames = ["name", "email", "business", "service", "budget", "message"];
+  const lines = fieldNames.map((name, index) => {
+    const field = form.elements.namedItem(name);
+    const value = field instanceof HTMLSelectElement
+      ? field.selectedOptions[0].textContent
+      : field.value.trim();
+    return messages.fields[index] + ": " + value;
+  });
+  const subject = encodeURIComponent(messages.subject);
+  const body = encodeURIComponent(lines.join("\r\n"));
+  statusKey = /@example\.com$/i.test(email) ? "example" : "draft";
+  status.textContent = messages[statusKey];
+  window.location.href = "mailto:" + encodeURIComponent(email).replace("%40", "@") + "?subject=" + subject + "&body=" + body;
+});
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12 });
+  for (const element of document.querySelectorAll(".section h2, .card, .faq-list")) observer.observe(element);
+}
