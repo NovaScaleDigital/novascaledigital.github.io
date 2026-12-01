@@ -37,12 +37,12 @@ let statusKey = "";
 
 function changeLanguage() {
   language = language === "en" ? "es" : "en";
-  document.documentElement.lang = language;
+  document.documentElement.lang = language === "en" ? "en-US" : "es";
   for (const { element, ...labels } of translations) element.textContent = labels[language];
   for (const { element, ...labels } of accessibleLabels) element.setAttribute("aria-label", labels[language]);
   document.title = language === "es" ? "NovaScale Digital | Web, diseño y video" : englishTitle;
   description.content = language === "es"
-    ? "NovaScale Digital es una agencia colombiana de diseño web, diseño gráfico y edición de video para pequeñas empresas de Estados Unidos."
+    ? "NovaScale Digital es una agencia digital creativa que ofrece diseño web, diseño gráfico y edición de video a pequeñas empresas de todo Estados Unidos."
     : englishDescription;
   languageButton.textContent = language === "en" ? "ES" : "EN";
   languageButton.lang = language === "en" ? "es" : "en";
