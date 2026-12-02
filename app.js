@@ -137,6 +137,18 @@ form.addEventListener("submit", (event) => {
   window.location.href = "mailto:" + encodeURIComponent(email).replace("%40", "@") + "?subject=" + subject + "&body=" + body;
 });
 
+if ("ResizeObserver" in window) {
+  const previewObserver = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      target.style.setProperty("--preview-scale", contentRect.width / 1024);
+      target.classList.add("is-scaled");
+    }
+  });
+  for (const viewport of document.querySelectorAll(".website-viewport")) {
+    previewObserver.observe(viewport);
+  }
+}
+
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
