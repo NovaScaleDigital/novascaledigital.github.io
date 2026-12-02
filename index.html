@@ -57,8 +57,61 @@
         <p class="eyebrow" data-es="Portafolio">Portfolio</p>
         <h2 data-es="Tres negocios, tres estilos">Three businesses, three styles</h2>
         <p class="section-intro" data-es="Estos conceptos de demostración muestran cómo adaptamos el diseño a distintos tipos de negocio.">These demo concepts show how we tailor design to different kinds of businesses.</p>
-        <div class="grid three projects">
-          <article class="card project"><div class="project-art royal" aria-hidden="true"><div class="mock-frame"><i>✦</i><strong>Royal<br>Cuts</strong><small data-es="BARBERÍA">BARBER SHOP</small></div></div><div class="project-copy"><p class="demo" data-es="Concepto de demostración">Demo concept</p><h3>Royal Cuts</h3><p data-es="Barbería · Estética clásica con letras de estilo editorial y tonos dorados.">Barbershop · Classic editorial type and warm gold tones.</p></div></article>
+        <article class="card case-study" aria-labelledby="royal-cuts-title">
+          <header class="case-header">
+            <img class="case-logo" src="./portfolio/royal-cuts/website/royal-cuts-emblem-72.jpg" width="72" height="72" loading="lazy" alt="">
+            <div>
+              <p class="demo" data-es="Concepto de demostración">Demo concept</p>
+              <h3 id="royal-cuts-title">Royal Cuts Barbershop</h3>
+              <p data-es="Una barbería ficticia con una identidad en negro y dorado. El proyecto reúne un sitio web con reservas de demostración, cinco piezas publicitarias y un video promocional.">A fictional barbershop with a black-and-gold identity. The project includes a website with demo booking, five advertising designs, and a promotional video.</p>
+            </div>
+          </header>
+          <div class="case-media">
+            <section class="case-panel" aria-labelledby="royal-website">
+              <h4 id="royal-website" data-es="Diseño web">Web Design</h4>
+              <div class="website-preview" aria-hidden="true">
+                <div class="browser-bar"><span></span><span></span><span></span></div>
+                <div class="website-viewport">
+                  <iframe src="./portfolio/royal-cuts/website/index.html" title="Royal Cuts Barbershop" loading="lazy" tabindex="-1" sandbox></iframe>
+                </div>
+              </div>
+              <a class="button secondary" href="./portfolio/royal-cuts/website/index.html" target="_blank" rel="noopener" aria-label="View Website (opens in a new tab)" data-es-label="Ver sitio web (abre en otra pestaña)" data-es="Ver sitio web">View Website</a>
+            </section>
+            <section class="case-panel" aria-labelledby="royal-video">
+              <h4 id="royal-video" data-es="Edición de video">Video Editing</h4>
+              <video controls preload="none" playsinline poster="./portfolio/royal-cuts/website/royal-cuts-emblem-840.jpg" aria-label="Royal Cuts promotional video" data-es-label="Video promocional de Royal Cuts">
+                <source src="./portfolio/royal-cuts/videos/promotional.mp4.mp4" type="video/mp4">
+                <a href="./portfolio/royal-cuts/videos/promotional.mp4.mp4" data-es="Abrir video promocional">Open promotional video</a>
+              </video>
+            </section>
+          </div>
+          <section class="case-panel case-gallery" aria-labelledby="royal-graphics">
+            <h4 id="royal-graphics" data-es="Diseño gráfico">Graphic Design</h4>
+            <p data-es="Selecciona una pieza para verla a tamaño completo.">Select a design to see it full size.</p>
+            <ul class="art-grid" data-gallery>
+                <li><a href="./portfolio/royal-cuts/designs/Barber%C3%ADa%20Royal%20Cuts%20en%20Negro%20y%20Oro-1.png"><span class="art-thumb"><img src="./portfolio/royal-cuts/thumbnails/design-1.jpg" width="360" height="360" loading="lazy" decoding="async" alt=""></span><span class="art-name" data-es="Negro y dorado">Black &amp; Gold</span></a></li>
+                <li><a href="./portfolio/royal-cuts/designs/Elegancia%20dorada%20en%20Royal%20Cuts-2.png"><span class="art-thumb"><img src="./portfolio/royal-cuts/thumbnails/design-2.jpg" width="360" height="360" loading="lazy" decoding="async" alt=""></span><span class="art-name" data-es="Elegancia dorada">Golden Elegance</span></a></li>
+                <li><a href="./portfolio/royal-cuts/designs/Lujo%20y%20estilo%20en%20Royal%20Cuts-3.png"><span class="art-thumb"><img src="./portfolio/royal-cuts/thumbnails/design-3.jpg" width="360" height="360" loading="lazy" decoding="async" alt=""></span><span class="art-name" data-es="Lujo y estilo">Luxury &amp; Style</span></a></li>
+                <li><a href="./portfolio/royal-cuts/designs/Experiencia%20VIP%20en%20Royal%20Cuts-4.png"><span class="art-thumb"><img src="./portfolio/royal-cuts/thumbnails/design-4.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""></span><span class="art-name" data-es="Experiencia VIP">VIP Experience</span></a></li>
+                <li><a href="./portfolio/royal-cuts/designs/Cortes%20reales%2C%20estilo%20regio-5.png"><span class="art-thumb"><img src="./portfolio/royal-cuts/thumbnails/design-5.jpg" width="360" height="640" loading="lazy" decoding="async" alt=""></span><span class="art-name" data-es="Cortes reales">Royal Cuts</span></a></li>
+            </ul>
+          </section>
+          <div class="case-footer"><a class="button" href="#contact" data-es="Solicita un proyecto similar">Get a Similar Project</a></div>
+        </article>
+        <dialog class="art-dialog" id="portfolio-gallery" aria-label="Advertising design viewer" data-es-label="Visor de piezas publicitarias">
+          <div class="art-dialog-bar">
+            <button type="button" class="button secondary" data-gallery-close data-es="Cerrar">Close</button>
+          </div>
+          <figure>
+            <img alt="">
+            <figcaption aria-live="polite"></figcaption>
+          </figure>
+          <div class="art-dialog-controls">
+            <button type="button" class="button secondary" data-gallery-prev data-es="Anterior">Previous</button>
+            <button type="button" class="button secondary" data-gallery-next data-es="Siguiente">Next</button>
+          </div>
+        </dialog>
+        <div class="grid projects">
           <article class="card project"><div class="project-art burger" aria-hidden="true"><div class="mock-frame"><span class="burger-shape"></span><strong>URBAN<br>BURGER</strong></div></div><div class="project-copy"><p class="demo" data-es="Concepto de demostración">Demo concept</p><h3>Urban Burger</h3><p data-es="Restaurante · Tipografía audaz y colores cálidos para una hamburguesería urbana.">Restaurant · Bold type and warm colors for an urban burger spot.</p></div></article>
           <article class="card project"><div class="project-art auto" aria-hidden="true"><div class="mock-frame"><span class="auto-line"></span><strong>ELITE AUTO</strong><small data-es="ESTÉTICA AUTOMOTRIZ">DETAILING</small></div></div><div class="project-copy"><p class="demo" data-es="Concepto de demostración">Demo concept</p><h3>Elite Auto</h3><p data-es="Detailing automotriz · Líneas precisas y acentos azules para un acabado premium.">Auto detailing · Sharp lines and blue accents for a premium finish.</p></div></article>
         </div>

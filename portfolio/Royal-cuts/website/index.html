@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="description" content="Explore Royal Cuts Barbershop, a fictional premium barbershop and interactive booking demo by NovaScale Digital.">
+  <title>Royal Cuts Barbershop | Where Style Meets Royalty</title>
+  <link rel="icon" href="./royal-cuts-emblem-72.jpg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home"><img src="./royal-cuts-emblem-72.jpg" width="44" height="44" alt=""><span>Royal Cuts<small>Barbershop</small></span></a>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#styles">Gallery</a><a href="#about">About</a><a href="#hours">Hours</a><a href="#faq">FAQ</a>
+      </nav>
+      <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <a class="button header-book" href="#booking">Book an Appointment</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Royal Cuts Barbershop</p>
+          <h1 id="hero-title">Where Style Meets <em>Royalty.</em></h1>
+          <p class="lead">Classic cuts, clean fades, and precise beard work. A little more time in the chair makes all the difference.</p>
+          <a class="button" href="#booking">Book an Appointment</a>
+          <p class="hero-note">Fictional barbershop concept by NovaScale Digital</p>
+        </div>
+        <div class="hero-art">
+          <img src="./royal-cuts-emblem-840.jpg" width="840" height="840" alt="Royal Cuts crest with a gold crown, barber pole and crossed shears" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+    <section class="section wrap" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">Services &amp; Pricing</p>
+        <h2>The service menu</h2>
+        <p>Find the right cut or grooming service for your next visit. Sample prices are in USD.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service"><div><h3>Classic Haircut</h3><p>Scissor or clipper cut with a clean neckline and style.</p></div><span>$25</span></article>
+        <article class="service"><div><h3>Skin Fade</h3><p>A smooth blend from skin to your preferred length on top.</p></div><span>$35</span></article>
+        <article class="service"><div><h3>Beard Trim</h3><p>Beard shaping with defined cheek and neckline edges.</p></div><span>$15</span></article>
+        <article class="service"><div><h3>Haircut &amp; Beard</h3><p>A tailored haircut and beard trim in the same session.</p></div><span>$45</span></article>
+        <article class="service"><div><h3>Royal VIP Experience</h3><p>A haircut, beard grooming, and a hot towel finish.</p></div><span>$65</span></article>
+        <article class="service"><div><h3>Kids Haircut</h3><p>A neat, comfortable cut for younger guests.</p></div><span>$20</span></article>
+      </div>
+    </section>
+    <section class="section gallery-section" id="styles">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">Haircut Gallery</p><h2>Find your next look</h2><p>Illustrated style previews. Each panel is ready for a haircut photograph.</p></div>
+        <div class="gallery-grid">
+          <figure class="gallery-card"><div class="gallery-art haircut classic" aria-hidden="true"><span class="portrait"></span></div><figcaption>Classic Side Part</figcaption></figure>
+          <figure class="gallery-card"><div class="gallery-art haircut fade" aria-hidden="true"><span class="portrait"></span></div><figcaption>Low Skin Fade</figcaption></figure>
+          <figure class="gallery-card"><div class="gallery-art haircut beard" aria-hidden="true"><span class="portrait"></span></div><figcaption>Fade &amp; Sculpted Beard</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap about-grid" id="about">
+      <div class="section-heading"><p class="eyebrow">About Royal Cuts</p><h2>Good cuts take craft</h2></div>
+      <div class="about-copy"><p>Royal Cuts imagines a neighborhood barbershop with an old-school approach to service and a modern eye for detail. Think warm lighting, black leather chairs, and a barber who takes the time to understand the look you want.</p><p>From a dependable weekday cut to a sharper look for a big occasion, the experience starts with a conversation and ends with a style you can make your own.</p></div>
+    </section>
+    <section class="section gallery-section" id="shop">
+      <div class="wrap">
+        <div class="section-heading"><p class="eyebrow">The Space</p><h2>Inside the shop</h2><p>Illustrated concept panels for future interior photography.</p></div>
+        <div class="gallery-grid interiors">
+          <figure class="gallery-card"><div class="gallery-art interior stations" aria-hidden="true"><span></span><span></span><span></span></div><figcaption>Barber Stations</figcaption></figure>
+          <figure class="gallery-card"><div class="gallery-art interior lounge" aria-hidden="true"><span></span></div><figcaption>Guest Lounge</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section visit" id="hours">
+      <div class="wrap visit-grid">
+        <div class="section-heading"><p class="eyebrow">Sample Shop Hours</p><h2>Find a time that works</h2><p>The booking demo uses these example hours.</p></div>
+        <dl class="hours">
+          <div><dt>Monday–Friday</dt><dd>10:00 AM – 7:00 PM</dd></div>
+          <div><dt>Saturday</dt><dd>9:00 AM – 5:00 PM</dd></div>
+          <div><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="section booking" id="booking">
+      <div class="wrap visit-grid">
+        <div class="section-heading"><p class="eyebrow">Booking Demo</p><h2>Choose your chair</h2><p>Pick a service, a sample barber, and a time to preview an appointment. This demo creates no real reservations and stores no personal information.</p></div>
+        <form id="booking-form" class="booking-form">
+          <div class="form-grid">
+            <label>Service<select name="service" required><option value="">Choose a service</option><option>Classic Haircut</option><option>Skin Fade</option><option>Beard Trim</option><option>Haircut &amp; Beard</option><option>Royal VIP Experience</option><option>Kids Haircut</option></select></label>
+            <label>Barber<select name="barber" required><option value="">Choose a sample barber</option><option>Alex</option><option>Jordan</option><option>Taylor</option></select></label>
+            <label>Date<input type="date" name="date" required aria-describedby="availability"></label>
+            <label>Time<select name="time" required disabled aria-describedby="availability"><option value="">Choose a date first</option></select></label>
+          </div>
+          <p id="availability" role="status"></p>
+          <button class="button" type="submit" id="preview-button" disabled>Preview Appointment</button>
+          <p id="booking-result" class="booking-result" role="status"></p>
+          <noscript><p>Enable JavaScript to try the interactive booking demo.</p></noscript>
+        </form>
+      </div>
+    </section>
+    <section class="section wrap visit-grid" id="faq">
+      <div class="section-heading"><p class="eyebrow">FAQ</p><h2>Before you book</h2></div>
+      <div class="faq">
+        <details><summary>Can I book a real appointment here?</summary><p>The booking form only previews an appointment for this barbershop concept. Nothing is sent or saved.</p></details>
+        <details><summary>Can I choose a barber?</summary><p>Yes. Pick Alex, Jordan, or Taylor when you try the demo. All three are fictional.</p></details>
+        <details><summary>What comes with the Royal VIP Experience?</summary><p>The sample VIP service includes a haircut, beard grooming, and a hot towel finish.</p></details>
+        <details><summary>Why can’t I choose a Sunday time?</summary><p>The example shop is closed on Sundays. Pick a weekday or Saturday to see sample times.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home"><img src="./royal-cuts-emblem-72.jpg" width="44" height="44" alt="" loading="lazy"><span>Royal Cuts<small>Barbershop</small></span></a>
+      <p>Fictional portfolio project created by NovaScale Digital.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>

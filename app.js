@@ -72,6 +72,46 @@ for (const link of document.querySelectorAll("[data-service]")) {
   });
 }
 
+const galleryDialog = document.querySelector("#portfolio-gallery");
+if (typeof galleryDialog?.showModal === "function") {
+  const designs = [...document.querySelectorAll("[data-gallery] a")];
+  const image = galleryDialog.querySelector("img");
+  const caption = galleryDialog.querySelector("figcaption");
+  const closeButton = galleryDialog.querySelector("[data-gallery-close]");
+  let selectedDesign = 0;
+  let opener;
+
+  function showDesign(index) {
+    selectedDesign = (index + designs.length) % designs.length;
+    const design = designs[selectedDesign];
+    const name = design.querySelector(".art-name").textContent;
+    image.alt = name;
+    image.src = design.href;
+    caption.textContent = (selectedDesign + 1) + " / " + designs.length + " · " + name;
+  }
+
+  for (const [index, design] of designs.entries()) {
+    design.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = design;
+      showDesign(index);
+      galleryDialog.showModal();
+      closeButton.focus();
+    });
+  }
+  galleryDialog.querySelector("[data-gallery-prev]").addEventListener("click", () => showDesign(selectedDesign - 1));
+  galleryDialog.querySelector("[data-gallery-next]").addEventListener("click", () => showDesign(selectedDesign + 1));
+  closeButton.addEventListener("click", () => galleryDialog.close());
+  galleryDialog.addEventListener("close", () => opener?.focus());
+  galleryDialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      showDesign(selectedDesign + (event.key === "ArrowLeft" ? -1 : 1));
+    }
+  });
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const email = window.NOVASCALE_CONFIG?.contactEmail?.trim();
